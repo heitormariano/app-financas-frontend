@@ -1,0 +1,39 @@
+<h2 class="title">
+  {{ editing ? 'Editar Cliente' : 'Novo Cliente' }}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" class="form-container">
+
+  <label>
+    Nome:
+    <input type="text" formControlName="name" />
+  </label>
+
+  <div class="error" *ngIf="form.controls['name'].invalid && form.controls['name'].touched">
+    O nome é obrigatório.
+  </div>
+
+  <label>
+    E-mail:
+    <input type="email" formControlName="email" />
+  </label>
+
+  <div class="error" *ngIf="form.controls['email'].invalid && form.controls['email'].touched">
+    Insira um email válido.
+  </div>
+
+  <label>
+    Renda (income):
+    <input type="number" step="0.01" formControlName="income" />
+  </label>
+
+  <div class="error" *ngIf="form.controls['income'].invalid && form.controls['income'].touched">
+    Informe uma renda válida.
+  </div>
+
+  <div class="buttons">
+    <button type="submit" [disabled]="form.invalid">Salvar</button>
+    <button type="button" (click)="cancel()">Cancelar</button>
+  </div>
+
+</form>
